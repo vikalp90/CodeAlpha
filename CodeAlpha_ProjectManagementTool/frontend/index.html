@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLOWBOARD — Project Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">FLOW<span>BOARD</span></a>
+      <div id="projectSwitcher" class="project-switcher" style="display:none;">
+        <select id="projectSelect"></select>
+        <button id="newProjectBtn" class="icon-btn" title="New project">+</button>
+      </div>
+      <div class="header-actions">
+        <button id="profileBtn" class="avatar-btn" style="display:none;">
+          <span id="headerAvatar" class="avatar-circle"></span>
+          <span id="headerName" class="header-name"></span>
+        </button>
+        <button id="authHeaderBtn" class="btn-primary">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Landing (logged out) -->
+  <section class="landing" id="landingSection">
+    <div class="landing-inner">
+      <p class="eyebrow">Project management, streamlined</p>
+      <h1>Plan the work.<br>Track the flow.</h1>
+      <p class="landing-sub">FLOWBOARD gives your team a shared board for projects, tasks, and conversations — without the clutter.</p>
+      <button id="landingCta" class="btn-primary btn-lg">Get started — it's free</button>
+    </div>
+  </section>
+
+  <!-- Main App (logged in) -->
+  <main class="app-main" id="appMain" style="display:none;">
+
+    <!-- No project selected state -->
+    <div class="empty-project-state" id="emptyProjectState">
+      <h2>No project selected</h2>
+      <p>Create your first project to start organizing tasks.</p>
+      <button id="emptyStateCreateBtn" class="btn-primary">+ Create a project</button>
+    </div>
+
+    <!-- Board -->
+    <div class="board-view" id="boardView" style="display:none;">
+      <div class="board-head">
+        <div>
+          <h2 id="boardProjectName">Project</h2>
+          <p id="boardProjectDesc" class="board-project-desc"></p>
+        </div>
+        <div class="board-head-actions">
+          <button id="membersBtn" class="btn-outline">👥 Members</button>
+          <button id="newTaskBtn" class="btn-primary">+ New task</button>
+        </div>
+      </div>
+
+      <div class="kanban-board">
+        <div class="kanban-column" data-status="To Do">
+          <div class="column-head"><span class="dot dot-todo"></span> To Do <span class="col-count" id="count-todo">0</span></div>
+          <div class="column-body" id="col-todo"></div>
+        </div>
+        <div class="kanban-column" data-status="In Progress">
+          <div class="column-head"><span class="dot dot-progress"></span> In Progress <span class="col-count" id="count-progress">0</span></div>
+          <div class="column-body" id="col-progress"></div>
+        </div>
+        <div class="kanban-column" data-status="Done">
+          <div class="column-head"><span class="dot dot-done"></span> Done <span class="col-count" id="count-done">0</span></div>
+          <div class="column-body" id="col-done"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle">Login</h3>
+        <button id="closeAuth" class="icon-btn">✕</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label for="nameInput">Name</label>
+          <input type="text" id="nameInput" placeholder="Vikalp Patel">
+        </div>
+        <div class="form-group">
+          <label for="emailInput">Email</label>
+          <input type="email" id="emailInput" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="••••••••" required>
+        </div>
+        <p class="form-error" id="authError"></p>
+        <button type="submit" class="btn-primary full-width" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">New here?</span>
+        <button id="authSwitchBtn" type="button">Create an account</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- New Project Modal -->
+  <div class="modal-overlay" id="projectOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>New project</h3>
+        <button id="closeProjectModal" class="icon-btn">✕</button>
+      </div>
+      <form id="projectForm">
+        <div class="form-group">
+          <label for="projectNameInput">Project name</label>
+          <input type="text" id="projectNameInput" placeholder="Website Redesign" required>
+        </div>
+        <div class="form-group">
+          <label for="projectDescInput">Description</label>
+          <textarea id="projectDescInput" rows="3" placeholder="What's this project about?"></textarea>
+        </div>
+        <p class="form-error" id="projectError"></p>
+        <button type="submit" class="btn-primary full-width">Create project</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Modal (create + detail/edit) -->
+  <div class="modal-overlay" id="taskOverlay">
+    <div class="modal task-modal">
+      <div class="modal-head">
+        <h3 id="taskModalTitle">New task</h3>
+        <button id="closeTaskModal" class="icon-btn">✕</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="editingTaskId" value="">
+        <div class="form-group">
+          <label for="taskTitleInput">Title</label>
+          <input type="text" id="taskTitleInput" placeholder="Design homepage mockup" required>
+        </div>
+        <div class="form-group">
+          <label for="taskDescInput">Description</label>
+          <textarea id="taskDescInput" rows="3" placeholder="Add details..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskAssigneeSelect">Assign to</label>
+            <select id="taskAssigneeSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="taskPrioritySelect">Priority</label>
+            <select id="taskPrioritySelect">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="taskStatusGroup" style="display:none;">
+          <label for="taskStatusSelect">Status</label>
+          <select id="taskStatusSelect">
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskDueInput">Due date</label>
+          <input type="date" id="taskDueInput">
+        </div>
+        <p class="form-error" id="taskError"></p>
+        <button type="submit" class="btn-primary full-width" id="taskSubmitBtn">Create task</button>
+      </form>
+
+      <!-- Comments (only shown when editing existing task) -->
+      <div id="taskComments" class="task-comments" style="display:none;">
+        <div class="task-comments-head">Discussion</div>
+        <div id="commentsList" class="comments-list"></div>
+        <form id="commentForm" class="comment-form">
+          <input type="text" id="commentInput" placeholder="Write a comment..." required>
+          <button type="submit">Post</button>
+        </form>
+      </div>
+
+      <button id="deleteTaskBtn" class="btn-danger-text" style="display:none;">Delete task</button>
+    </div>
+  </div>
+
+  <!-- Members Modal -->
+  <div class="modal-overlay" id="membersOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Project members</h3>
+        <button id="closeMembers" class="icon-btn">✕</button>
+      </div>
+      <div id="membersList" class="members-list"></div>
+      <form id="addMemberForm">
+        <div class="form-group">
+          <label for="memberEmailInput">Add member by email</label>
+          <input type="email" id="memberEmailInput" placeholder="teammate@example.com" required>
+        </div>
+        <p class="form-error" id="memberError"></p>
+        <button type="submit" class="btn-primary full-width">Add member</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

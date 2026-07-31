@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECHO — Say it. Share it.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">ECHO</a>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search people...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="header-actions">
+        <button id="createPostBtn" class="btn-gradient">+ Post</button>
+        <button id="profileBtn" class="avatar-btn" title="Profile">
+          <span id="headerAvatar" class="avatar-circle"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="app-layout">
+
+    <!-- Feed -->
+    <section class="feed" id="feed">
+      <div class="composer">
+        <span id="composerAvatar" class="avatar-circle"></span>
+        <button id="openComposer" class="composer-fake-input">What's on your mind?</button>
+      </div>
+
+      <div id="postsContainer"></div>
+    </section>
+
+    <!-- Right sidebar -->
+    <aside class="sidebar">
+      <div class="profile-card" id="profileCard">
+        <span id="sidebarAvatar" class="avatar-circle avatar-lg"></span>
+        <div class="profile-card-info">
+          <p class="profile-card-name" id="sidebarName">Guest</p>
+          <p class="profile-card-email" id="sidebarEmail">Login to get started</p>
+        </div>
+        <button id="sidebarAuthBtn" class="btn-outline full-width">Login / Sign up</button>
+      </div>
+
+      <div class="suggestions-card">
+        <div class="suggestions-head">
+          <h4>People to follow</h4>
+        </div>
+        <div id="suggestionsList">
+          <p class="empty-state">Login to see suggestions.</p>
+        </div>
+      </div>
+
+      <p class="sidebar-footer">ECHO — a CodeAlpha Full Stack Development internship project.</p>
+    </aside>
+
+  </main>
+
+  <!-- Create / Edit Post Modal -->
+  <div class="modal-overlay" id="composerOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="composerTitle">Create post</h3>
+        <button id="closeComposer" class="icon-btn">✕</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="editingPostId" value="">
+        <div class="composer-user">
+          <span id="composerModalAvatar" class="avatar-circle"></span>
+          <span id="composerModalName">Guest</span>
+        </div>
+        <textarea id="postContent" rows="4" placeholder="What's on your mind?" required></textarea>
+
+        <div class="image-upload-area" id="imageUploadArea">
+          <input type="file" id="postImageFile" accept="image/*" hidden>
+          <div id="imagePreviewWrap" class="image-preview-wrap" style="display:none;">
+            <img id="imagePreview" src="" alt="preview">
+            <button type="button" id="removeImage" class="remove-image-btn">✕</button>
+          </div>
+          <button type="button" id="pickImageBtn" class="pick-image-btn">🖼️ Add a photo</button>
+        </div>
+
+        <p class="form-error" id="postError"></p>
+        <button type="submit" class="btn-gradient full-width" id="postSubmitBtn">Share</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle">Login</h3>
+        <button id="closeAuth" class="icon-btn">✕</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label for="nameInput">Name</label>
+          <input type="text" id="nameInput" placeholder="Vikalp Patel">
+        </div>
+        <div class="form-group">
+          <label for="emailInput">Email</label>
+          <input type="email" id="emailInput" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="••••••••" required>
+        </div>
+        <p class="form-error" id="authError"></p>
+        <button type="submit" class="btn-gradient full-width" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">New here?</span>
+        <button id="authSwitchBtn" type="button">Create an account</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileOverlay">
+    <div class="modal profile-modal">
+      <div class="modal-head">
+        <h3>Profile</h3>
+        <button id="closeProfile" class="icon-btn">✕</button>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
