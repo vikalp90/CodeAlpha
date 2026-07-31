@@ -80,7 +80,7 @@ npm start
 **Vikalp Patel**
 
 - GitHub: https://github.com/vikalp90
-- LinkedIn: *(Add your LinkedIn profile)*
+- LinkedIn: https://www.linkedin.com/in/vikalp-patel-
 
 ---
 
